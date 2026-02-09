@@ -1,0 +1,367 @@
+/* BookMyShow Theme Colors */
+:root {
+  --bms-red: #C4242B;
+  --bms-dark-red: #9E1B20;
+  --bms-light-gray: #F5F5F5;
+  --bms-dark-gray: #333333;
+  --bms-border: #DDDDDD;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #FFFFFF;
+  color: #333;
+}
+
+/* Navbar Styling - BookMyShow exact theme */
+.navbar-custom {
+  background-color: var(--bms-red) !important;
+  padding: 0.8rem 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-custom .navbar-brand {
+  color: #FFFFFF !important;
+  font-weight: bold;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+.navbar-custom .nav-link {
+  color: #FFFFFF !important;
+  margin: 0 0.5rem;
+  font-weight: 500;
+  transition: opacity 0.3s;
+}
+
+.navbar-custom .nav-link:hover {
+  opacity: 0.8;
+}
+
+.navbar-custom .btn-outline-light {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.navbar-custom .btn-outline-light:hover {
+  background-color: #FFFFFF;
+  color: var(--bms-red);
+}
+
+/* Button Styling */
+.btn-bms {
+  background-color: var(--bms-red);
+  border: none;
+  color: #FFFFFF;
+  padding: 0.6rem 1.5rem;
+  font-weight: 600;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.btn-bms:hover {
+  background-color: var(--bms-dark-red);
+  color: #FFFFFF;
+}
+
+.btn-bms-outline {
+  border: 2px solid var(--bms-red);
+  color: var(--bms-red);
+  background-color: transparent;
+  padding: 0.6rem 1.5rem;
+  font-weight: 600;
+  border-radius: 5px;
+  transition: all 0.3s;
+}
+
+.btn-bms-outline:hover {
+  background-color: var(--bms-red);
+  color: #FFFFFF;
+}
+
+/* Card Styling */
+.card {
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.movie-card {
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+}
+
+.movie-poster {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+}
+
+.movie-title {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-top: 0.75rem;
+  color: var(--bms-dark-gray);
+}
+
+.movie-genre {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Seat Selection Grid - BookMyShow Style */
+.seat-selection-container {
+  background-color: var(--bms-light-gray);
+  padding: 2rem;
+  border-radius: 8px;
+  margin-top: 2rem;
+}
+
+.screen-label {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: linear-gradient(to bottom, #CCCCCC 0%, #FFFFFF 100%);
+  border-radius: 8px;
+  font-weight: bold;
+  color: var(--bms-dark-gray);
+}
+
+.seats-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.seat-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.row-label {
+  width: 30px;
+  text-align: center;
+  font-weight: bold;
+  color: var(--bms-dark-gray);
+}
+
+.seat {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #999;
+  background-color: #FFFFFF;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.seat:hover:not(.booked) {
+  transform: scale(1.1);
+  border-color: var(--bms-red);
+}
+
+.seat.available {
+  background-color: #FFFFFF;
+  border-color: #00AA00;
+}
+
+.seat.selected {
+  background-color: #00AA00;
+  border-color: #00AA00;
+  color: #FFFFFF;
+}
+
+.seat.booked {
+  background-color: #CCCCCC;
+  border-color: #999;
+  cursor: not-allowed;
+}
+
+.seat-type-label {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+.seat-type-silver {
+  background-color: #E8E8E8;
+  color: #333;
+}
+
+.seat-type-gold {
+  background-color: #FFD700;
+  color: #333;
+}
+
+.seat-type-platinum {
+  background-color: #C0C0C0;
+  color: #333;
+}
+
+.seat-legend {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend-box {
+  width: 25px;
+  height: 25px;
+  border-radius: 4px;
+  border: 1px solid #999;
+}
+
+/* Booking Summary */
+.booking-summary {
+  background-color: #FFFFFF;
+  border: 2px solid var(--bms-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  position: sticky;
+  top: 80px;
+}
+
+.booking-summary h4 {
+  color: var(--bms-dark-gray);
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--bms-red);
+  padding-bottom: 0.5rem;
+}
+
+.total-price {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--bms-red);
+}
+
+/* Auth Forms */
+.auth-container {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bms-light-gray);
+}
+
+.auth-card {
+  max-width: 450px;
+  width: 100%;
+  padding: 2rem;
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--bms-dark-gray);
+}
+
+.form-control:focus {
+  border-color: var(--bms-red);
+  box-shadow: 0 0 0 0.2rem rgba(196, 36, 43, 0.25);
+}
+
+/* Show Time Selection */
+.show-time-card {
+  cursor: pointer;
+  border: 2px solid var(--bms-border);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  transition: all 0.3s;
+}
+
+.show-time-card:hover {
+  border-color: var(--bms-red);
+  background-color: #FFF5F5;
+}
+
+.show-time-card.selected {
+  border-color: var(--bms-red);
+  background-color: #FFE5E7;
+}
+
+.show-time {
+  font-weight: bold;
+  color: #00AA00;
+  font-size: 1.1rem;
+}
+
+/* Admin Dashboard */
+.admin-sidebar {
+  background-color: var(--bms-light-gray);
+  min-height: calc(100vh - 60px);
+  padding: 2rem 1rem;
+}
+
+.admin-menu-item {
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  color: var(--bms-dark-gray);
+  font-weight: 500;
+}
+
+.admin-menu-item:hover {
+  background-color: #E0E0E0;
+}
+
+.admin-menu-item.active {
+  background-color: var(--bms-red);
+  color: #FFFFFF;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--bms-dark-gray);
+  color: #FFFFFF;
+  padding: 2rem 0;
+  margin-top: 3rem;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar-custom {
+    padding: 0.5rem 1rem;
+  }
+
+  .seat {
+    width: 25px;
+    height: 25px;
+  }
+
+  .movie-poster {
+    height: 300px;
+  }
+}
