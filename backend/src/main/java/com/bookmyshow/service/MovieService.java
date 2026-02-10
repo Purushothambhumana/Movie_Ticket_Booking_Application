@@ -2,11 +2,19 @@ package com.bookmyshow.service;
 
 import com.bookmyshow.dto.MovieRequest;
 import com.bookmyshow.dto.MovieResponse;
+import com.bookmyshow.entity.Booking;
 import com.bookmyshow.entity.Movie;
+import com.bookmyshow.entity.Payment;
+import com.bookmyshow.entity.Show;
 import com.bookmyshow.exception.ResourceNotFoundException;
+import com.bookmyshow.repository.BookingRepository;
+import com.bookmyshow.repository.BookingSeatRepository;
 import com.bookmyshow.repository.MovieRepository;
+import com.bookmyshow.repository.PaymentRepository;
+import com.bookmyshow.repository.ShowRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -16,6 +24,18 @@ public class MovieService {
 
     @Autowired
     private MovieRepository movieRepository;
+
+    @Autowired
+    private ShowRepository showRepository;
+
+    @Autowired
+    private BookingRepository bookingRepository;
+
+    @Autowired
+    private BookingSeatRepository bookingSeatRepository;
+
+    @Autowired
+    private PaymentRepository paymentRepository;
 
     public MovieResponse createMovie(MovieRequest request) {
         Movie movie = new Movie();
@@ -51,9 +71,36 @@ public class MovieService {
         return mapToResponse(updatedMovie);
     }
 
+    @Transactional
     public void deleteMovie(Long id) {
         Movie movie = movieRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Movie not found with id: " + id));
+
+        // Get all shows for this movie
+        List<Show> shows = showRepository.findByMovieId(id);
+
+        // Delete all shows and their dependencies
+        for (Show show : shows) {
+            // Get all bookings for this show
+            List<Booking> bookings = bookingRepository.findByShowId(show.getId());
+
+            // Delete all booking seats and bookings
+            for (Booking booking : bookings) {
+                // Delete payment first if exists
+                Payment payment = paymentRepository.findByBookingId(booking.getId()).orElse(null);
+                if (payment != null) {
+                    paymentRepository.delete(payment);
+                }
+
+                bookingSeatRepository.deleteAll(bookingSeatRepository.findByBookingId(booking.getId()));
+                bookingRepository.delete(booking);
+            }
+
+            // Delete the show
+            showRepository.delete(show);
+        }
+
+        // Finally delete the movie
         movieRepository.delete(movie);
     }
 

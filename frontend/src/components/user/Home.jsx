@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useContext } from 'react';
-import { Container, Row, Col, Card, Form } from 'react-bootstrap';
+import { Container, Row, Col, Card } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
 import movieService from '../../services/movieService';
 import { CityContext } from '../../context/CityContext';
+import CitySelector from '../common/CitySelector';
 
 const Home = () => {
     const navigate = useNavigate();
     const [movies, setMovies] = useState([]);
     const { selectedCity, setSelectedCity } = useContext(CityContext);
-    const cities = ['Mumbai', 'Delhi', 'Bangalore', 'Hyderabad', 'Chennai', 'Pune'];
 
     useEffect(() => {
         loadMovies();
@@ -39,18 +39,13 @@ const Home = () => {
                             <p className="text-muted">Book your favorite movies now!</p>
                         </Col>
                         <Col md={6}>
-                            <Form.Group>
-                                <Form.Label className="fw-bold">Select Your City</Form.Label>
-                                <Form.Select
-                                    value={selectedCity}
-                                    onChange={(e) => setSelectedCity(e.target.value)}
-                                    style={{ borderColor: 'var(--bms-red)' }}
-                                >
-                                    {cities.map(city => (
-                                        <option key={city} value={city}>{city}</option>
-                                    ))}
-                                </Form.Select>
-                            </Form.Group>
+                            <div>
+                                <label className="fw-bold mb-2">Select Your City</label>
+                                <CitySelector
+                                    selectedCity={selectedCity}
+                                    onCityChange={setSelectedCity}
+                                />
+                            </div>
                         </Col>
                     </Row>
                 </Container>

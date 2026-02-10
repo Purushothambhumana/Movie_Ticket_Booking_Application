@@ -11,4 +11,6 @@ public interface SeatRepository extends JpaRepository<Seat, Long> {
     List<Seat> findByScreenId(Long screenId);
 
     List<Seat> findByScreenIdOrderByRowNumberAscSeatNumberAsc(Long screenId);
+
+    void deleteByScreenId(Long screenId);
 }

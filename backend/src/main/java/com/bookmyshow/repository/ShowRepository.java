@@ -21,4 +21,6 @@ public interface ShowRepository extends JpaRepository<Show, Long> {
     @Query("SELECT s FROM Show s WHERE s.movie.id = :movieId AND s.screen.theatre.city = :city AND s.showDate >= :showDate")
     List<Show> findByMovieIdAndCityAndShowDateAfter(@Param("movieId") Long movieId, @Param("city") String city,
             @Param("showDate") LocalDate showDate);
+
+    void deleteByScreenId(Long screenId);
 }

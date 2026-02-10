@@ -1,6 +1,8 @@
-# BookMyShow Clone - Movie Ticket Booking Application
+# Movie Ticket Booking Application
 
-A fully functional movie ticket booking application built with Spring Boot backend and React frontend, replicating BookMyShow's features and UI/UX.
+**Developed by:** Bhumana Purushotham
+
+A fully functional movie ticket booking application built with Spring Boot backend and React frontend.
 
 ## 🎬 Features
 
@@ -10,7 +12,7 @@ A fully functional movie ticket booking application built with Spring Boot backe
 - **Movie Browsing**: Browse movies (Now Showing / Upcoming)
 - **Movie Details**: View detailed information about movies
 - **Theatre & Show Selection**: Choose theatre and show timings
-- **Seat Selection**: Interactive seat selection with BookMyShow-style grid
+- **Seat Selection**: Interactive seat selection with modern grid interface
   - Different seat types (Silver, Gold, Platinum)
   - Real-time seat availability
   - Visual seat selection interface
@@ -39,7 +41,7 @@ A fully functional movie ticket booking application built with Spring Boot backe
 - React Router DOM
 - Bootstrap 5
 - Axios
-- BookMyShow Theme (Red/White color scheme)
+- Modern Theme (Red/White color scheme)
 
 ## 📋 Prerequisites
 
@@ -211,7 +213,7 @@ antimovie/
 
 ## 🎨 UI/UX Features
 
-- **BookMyShow Theme**: Exact red (#C4242B) and white color scheme
+- **Clean Modern Theme**: Professional red (#C4242B) and white color scheme
 - **Responsive Design**: Works on desktop, tablet, and mobile
 - **Interactive Seat Map**: Click to select/deselect seats
 - **Real-time Updates**: Seat availability updates in real-time
@@ -302,3 +304,19 @@ For issues or questions:
 ---
 
 **Enjoy booking your favorite movies! 🎬🍿**
+
+---
+
+## 👤 Author
+
+**Bhumana Purushotham**
+
+## 📜 Copyright & License
+
+© 2024-2026 Bhumana Purushotham. All Rights Reserved.
+
+This project is created for educational and portfolio purposes. Unauthorized commercial use is prohibited.
+
+---
+
+*Made with ❤️ by Bhumana Purushotham*

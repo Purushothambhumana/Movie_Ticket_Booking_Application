@@ -8,6 +8,7 @@ import { CityProvider } from './context/CityContext';
 
 // Common Components
 import NavbarComponent from './components/common/Navbar';
+import Footer from './components/common/Footer';
 import PrivateRoute from './components/common/PrivateRoute';
 
 // Auth Components
@@ -74,6 +75,7 @@ function App() {
                             }
                         />
                     </Routes>
+                    <Footer />
                 </div>
             </Router>
         </CityProvider>

@@ -49,6 +49,7 @@ public class Movie {
     public enum MovieStatus {
         NOW_SHOWING,
         UPCOMING,
+        COMING_SOON,
         ARCHIVED
     }
 }
